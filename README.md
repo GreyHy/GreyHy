@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://hankhuang.top"><b>Blog ↗</b></a> &nbsp; · &nbsp;
   <a href="https://docs.hankhuang.top"><b>Engineering Notes ↗</b></a> &nbsp; · &nbsp;
-  <a href="https://hankhuang.top/analytics/detail/?site=all&days=30#requests"><b>Observability ↗</b></a> &nbsp; · &nbsp;
+  <a href="https://hankhuang.top/analytics/overview"><b>Observability ↗</b></a> &nbsp; · &nbsp;
   <a href="https://hankhuang.top/?ask=1"><b>Personal Agent ↗</b></a>
 </p>
 
