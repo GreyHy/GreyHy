@@ -21,7 +21,7 @@
 Shopee AI测试开发工程师，曾任星环科技自动化测试工程师。<br />
 湘潭大学软件工程专业，获评优秀毕业生。
 
-## Projects · 项目实践
+## 一、Projects · 项目实践
 
 ### [1]AgentOps · Agent 评测与回归平台
 
@@ -87,7 +87,7 @@ AgentOps 将包含多轮会话和工具调用的运行 Trace 转成评测集样�
 
 向 vLLM Ascend 提交了投机解码 Nightly 报告改进与 CPU 回归测试。[vLLM Ascend #26150（待合入）](https://github.com/vllm-project/vllm-ascend/pull/26150)
 
-## Practice · 业务与团队
+## 二、Practice · 业务与团队
 
 <p>
 <a href="https://hankhuang.top/#business"><picture>
@@ -267,7 +267,7 @@ AgentOps 将包含多轮会话和工具调用的运行 Trace 转成评测集样�
 
 </details>
 
-## Notes · 写作与思考
+## 三、Notes · 写作与思考
 
 - 测试平台、自动化与 AI / Agent 项目的实现方法。[工程文档](https://docs.hankhuang.top)
 - 关于工程实践、职业选择与 AI Agent 的思考。[Thinking And Talk](https://hankhuang.top/#thinking)
