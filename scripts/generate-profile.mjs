@@ -43,8 +43,8 @@ function header(theme,mobile){
  return write(`profile-header-${mobile?'mobile-':''}${theme}`,banner);
 }
 const projects=[
+ {id:'agentops',title:'AgentOps',label:'AI APPLICATIONS / EVALUATION',lines:['AI 应用与 Agent 评测工作流','覆盖应用构建、评测与质量分析'],tags:['Agent','Evaluation','Quality'],href:'https://agentops.hankhuang.top',cta:'Explore platform',desc:'AI 应用与评测平台',docs:'https://docs.hankhuang.top/Tech/multimodal-agent-eval/overview'},
  {id:'repo-fetcher',title:'Repository Fetcher',label:'TEST TOOLING / UTILITIES',lines:['面向大规模异步微服务的仓库拉取','并发执行、失败重试与可观测性'],tags:['Microservices','Concurrency','Observability'],href:"https://docs.hankhuang.top/Tech/multi-agent-code-review/%E6%A0%B8%E5%BF%83%E5%AE%9E%E7%8E%B0%EF%BC%9A%E5%BE%AE%E6%9C%8D%E5%8A%A1%E4%BB%93%E5%BA%93%E5%B9%B6%E5%8F%91%E6%8B%89%E5%8F%96%E3%80%81%E9%87%8D%E8%AF%95%E4%B8%8E%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7",cta:'Read engineering notes',desc:'微服务仓库并发拉取工具'},
- {id:'agentops',title:'AgentOps',label:'AI APPLICATIONS / EVALUATION',lines:['AI 应用与 Agent 评测工作流','覆盖应用构建、评测与质量分析'],tags:['Agent','Evaluation','Quality'],href:'https://agentops.hankhuang.top/#carousel',cta:'Explore platform',desc:'AI 应用与评测平台'},
  {id:'agent-review',title:'Multi-Agent Review',label:'AGENT HARNESS / CODE REVIEW',lines:['面向异步微服务的代码审查','以多智能体协作支持工程分析'],tags:['Multi-Agent','Harness','Review'],href:'https://docs.hankhuang.top/Tech/multi-agent-code-review/overview',cta:'Read engineering notes',desc:'异步微服务的多智能体代码审查'},
  {id:'automation',title:'Hy AutoTest',label:'CROSS-PLATFORM / AUTOMATION',lines:['跨平台端到端自动化测试框架','从测试执行到持续集成的工程实践'],tags:['E2E','Automation','CI/CD'],href:'https://github.com/GreyHy/Hy-AutoTest-Framework',cta:'View repository',desc:'跨平台端到端自动化测试框架'},
  {id:'tcm',title:'TCM Platform',label:'TEST MANAGEMENT / COLLABORATION',lines:['用例组织、协作与测试执行','连接测试流程与质量分析'],tags:['Test cases','Execution','Analytics'],href:'https://hy-tcm.hankhuang.top/',cta:'Explore platform',desc:'测试用例管理与执行平台'},
@@ -53,10 +53,11 @@ const projects=[
 ];
 const projectGroups=[
  {id:'test-infra',title:'Projects I can build in Test Infrastructure & Quality Engineering',heading:['Test Infrastructure','& Quality Engineering'],summary:'框架 · 平台 · 工程工具',ids:['repo-fetcher','automation','tcm','api-ui']},
- {id:'ai-agents',title:'Projects I can build in AI & Multi-Agent System',heading:['AI & Multi-Agent System'],summary:'用例生成 · 代码审查 · 应用评测',ids:['ai-cases','agent-review','agentops']}
+ {id:'ai-agents',title:'Projects I can build in AI & Multi-Agent System',heading:['AI & Multi-Agent System'],summary:'用例生成 · 代码审查',ids:['ai-cases','agent-review']}
 ];
 const projectById=new Map(projects.map(project=>[project.id,project]));
-const orderedProjects=projectGroups.flatMap(group=>group.ids.map(id=>projectById.get(id)));
+const featuredProject=projectById.get('agentops');
+const orderedProjects=[featuredProject,...projectGroups.flatMap(group=>group.ids.map(id=>projectById.get(id)))];
 function practiceCard(p,theme,mobile){const c=themes[theme],w=400,h=220;const body=`${rect(22,24,4,24,2,c.accent)}${text(p.label,36,40,mobile?11:10,c.accent,600)}${text(p.title,22,81,25,c.ink,700)}${p.lines.map((s,i)=>text(s,22,113+i*23,mobile?16:14,c.text)).join('')}${p.tags.map((s,i)=>{const x=22+p.tags.slice(0,i).reduce((n,t)=>n+t.length*6.3+23,0);return rect(x,152,s.length*6.3+17,24,7,c.tint)+text(s,x+8,168,11,c.accent,600);}).join('')}${text(p.cta,22,201,11,c.muted,500)}${text('↗',360,202,20,c.accent)}`;return write(`project-${p.id}-${mobile?'mobile-':''}${theme}`,svg(w,h,c,`${p.title} · ${p.desc}`,body,'',12));}
 const projectSymbols={
  'repo-fetcher':'<path d="M4 4h11v6H4zM4 20h11v6H4zM24 12h11v6H24zM15 7h5v16h-5m5-8h4"/>',
@@ -70,7 +71,8 @@ const projectSymbols={
 function card(p,theme,mobile){
  if(!projectById.has(p.id))return practiceCard(p,theme,mobile);
  const c=themes[theme],w=mobile?440:880,h=mobile?188:140;
- const index=projectGroups.find(group=>group.ids.includes(p.id)).ids.indexOf(p.id)+1;
+ const group=projectGroups.find(group=>group.ids.includes(p.id));
+ const index=(group?.ids.indexOf(p.id)??0)+1;
  const iconX=mobile?20:24,iconY=mobile?21:32,iconSize=mobile?42:64;
  const titleX=mobile?76:112;
  const category=p.label.split(' / ')[0];
@@ -164,6 +166,16 @@ function bannerPicture(){
 function picture(base,alt,width='100%',mobile=true){const breakpoint=base.startsWith('project-')&&!/^project-(quality|teams)$/.test(base)?600:1100;return `<picture>\n${mobile?`  <source media="(max-width: ${breakpoint}px) and (prefers-color-scheme: dark)" srcset="${files[base+'-mobile-dark']}" />\n  <source media="(max-width: ${breakpoint}px)" srcset="${files[base+'-mobile-light']}" />\n`:''}  <source media="(prefers-color-scheme: dark)" srcset="${files[base+'-dark']}" />\n  <img width="${width}" src="${files[base+'-light']}" alt="${esc(alt)}" />\n</picture>`;}
 function linkedCard(p){return `<a href="${p.href}">${picture('project-'+p.id,p.title+' · '+p.desc,projectById.has(p.id)?'100%':'400')}</a>`;}
 const readme=`<!-- Generated by node scripts/generate-profile.mjs. Edit content in that script, then regenerate. -->
+你好，我是 **Hank Huang / GreyHy**，在深圳担任 **Shopee 测试开发工程师**，曾任星环科技自动化测试工程师。我毕业于**湘潭大学软件工程专业**，获评优秀毕业生。
+
+我关注测试基础设施、质量工程与 AI Agent 评测。
+
+### ${featuredProject.title} · Agent 评测与回归平台
+
+AgentOps 将包含多轮会话和工具调用的运行 Trace 转成评测集样本，通过评估器打分，并把低分与失败样本纳入 Bad Case 回归集。修改 Prompt、模型或工作流后，可在同一评测集上运行基线与候选版本的回归实验，结合评分与 Trace 定位质量变化。
+
+[项目演示](${featuredProject.href}) · [架构文档](${featuredProject.docs})
+
 ${bannerPicture()}
 
 <p align="center">
@@ -173,14 +185,18 @@ ${bannerPicture()}
   <a href="https://hankhuang.top/?ask=1"><b>Personal Agent ↗</b></a>
 </p>
 
-你好，我是 **Hank Huang / GreyHy**，在深圳从事测试开发。这里记录我在**测试基础设施与质量工程**、**AI 与多智能体系统**中的项目与实践。
-
 <p>
 ${picture('profile-status-location-shopee','深圳 · Shopee · 测试开发工程师','304',false)}
 ${statusItems.slice(2).map(item=>picture('profile-status-'+item.id,item.title+' · '+item.detail,String(item.width),false)).join('\n')}
 </p>
 
 ### 01 / Projects · 项目实践
+
+<p>
+${linkedCard(featuredProject)}
+</p>
+
+**开源贡献** · 已向 vLLM Ascend 提交 Nightly 测试改进，在投机解码报告中保留精度和各位置的接受率，并补充 CPU 回归覆盖。[vLLM Ascend #26150（待合入）](https://github.com/vllm-project/vllm-ascend/pull/26150)
 
 ${projectGroups.map(group=>`${picture('project-group-'+group.id,group.title,'100%')}\n\n${group.ids.map(id=>`<p>\n${linkedCard(projectById.get(id))}\n</p>`).join('\n')}`).join('\n\n')}
 
@@ -190,7 +206,7 @@ ${projectGroups.map(group=>`${picture('project-group-'+group.id,group.title,'100
 
 | 项目 | 方向 | 入口 |
 | :--- | :--- | :--- |
-${orderedProjects.map(p=>`| **${p.title}** | ${p.desc} | [${p.cta}](${p.href}) |`).join('\n')}
+${orderedProjects.map(p=>`| **${p.title}** | ${p.desc} | [${p.cta}](${p.href})${p.docs?` · [架构文档](${p.docs})`:''} |`).join('\n')}
 
 
 </details>
