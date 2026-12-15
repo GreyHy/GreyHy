@@ -11,14 +11,14 @@
 </picture>
 
 <p align="center">
-  <a href="https://hankhuang.top">Blog</a> ·
-  <a href="https://docs.hankhuang.top">Docs</a> ·
-  <a href="https://hankhuang.top/analytics/overview/">Observability</a> ·
-  <a href="https://hankhuang.top/?ask=1">Agent</a>
+  <a href="https://hankhuang.top"><b>Blog ↗</b></a> &nbsp; · &nbsp;
+  <a href="https://docs.hankhuang.top"><b>Engineering Notes ↗</b></a> &nbsp; · &nbsp;
+  <a href="https://hankhuang.top/analytics/detail/?site=all&days=30#requests"><b>Observability ↗</b></a> &nbsp; · &nbsp;
+  <a href="https://hankhuang.top/?ask=1"><b>Personal Agent ↗</b></a>
 </p>
 
 **Hank Huang / GreyHy** · 深圳<br />
-Shopee 测试开发工程师，曾任星环科技自动化测试工程师。<br />
+Shopee AI测试开发工程师，曾任星环科技自动化测试工程师。<br />
 湘潭大学软件工程专业，获评优秀毕业生。
 
 ## Projects · 项目实践
