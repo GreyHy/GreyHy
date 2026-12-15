@@ -23,13 +23,13 @@ Shopee AI测试开发工程师，曾任星环科技自动化测试工程师。<b
 
 ## Projects · 项目实践
 
-### AgentOps · 评测与回归
+### [1]AgentOps · Agent 评测与回归平台
 
-从多轮会话和工具调用的 Trace 提取样本，经评估器打分，把 Bad Case 纳入回归集，对比基线与候选版本。
+AgentOps 将包含多轮会话和工具调用的运行 Trace 转成评测集样本，通过评估器打分，并把低分与失败样本纳入 Bad Case 回归集。修改 Prompt、模型或工作流后，可在同一评测集上运行基线与候选版本的回归实验，结合评分与 Trace 定位质量变化。
 
 [**项目演示 ↗**](https://agentops.hankhuang.top) · [**架构文档 ↗**](https://docs.hankhuang.top/Tech/multimodal-agent-eval/overview)
 
-### AI & Multi-Agent · 智能体
+### [2]AI & Multi-Agent · 智能体
 
 <p>
 <a href="https://docs.hankhuang.top/Tech/tcm-case-management-ai-generation/ai-generation"><picture>
@@ -48,7 +48,7 @@ Shopee AI测试开发工程师，曾任星环科技自动化测试工程师。<b
 </picture></a>
 </p>
 
-### Test Infra · 测试基础设施
+### [3]Test Infra · 测试基础设施
 
 <p>
 <a href="https://docs.hankhuang.top/Tech/multi-agent-code-review/%E6%A0%B8%E5%BF%83%E5%AE%9E%E7%8E%B0%EF%BC%9A%E5%BE%AE%E6%9C%8D%E5%8A%A1%E4%BB%93%E5%BA%93%E5%B9%B6%E5%8F%91%E6%8B%89%E5%8F%96%E3%80%81%E9%87%8D%E8%AF%95%E4%B8%8E%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7"><picture>
@@ -83,7 +83,7 @@ Shopee AI测试开发工程师，曾任星环科技自动化测试工程师。<b
 </picture></a>
 </p>
 
-### Open Source · 开源贡献
+### [4]Open Source · 开源贡献
 
 向 vLLM Ascend 提交了投机解码 Nightly 报告改进与 CPU 回归测试。[vLLM Ascend #26150（待合入）](https://github.com/vllm-project/vllm-ascend/pull/26150)
 
