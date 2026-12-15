@@ -35,29 +35,33 @@ function header(theme,mobile){
  const colors={'#f8fafc':c.bg,'#ecfeff':c.tint,'#f0fdfa':c.tint,'#0891b2':c.accent,'#14b8a6':c.secondary,'#22d3ee':c.secondary,'#0e7490':c.accent,'#0f172a':c.ink,'#475569':c.text,'#334155':c.text,'#0f766e':c.secondary,'#ffffff':c.panel,'#cbd5e1':c.line,'#f1f5f9':c.tint,'#cffafe':c.tint,'#ccfbf1':c.tint,'#06b6d4':c.accent};
  banner=banner.replace(/#[0-9a-fA-F]{6}/g,color=>colors[color]||color);
  if(mobile){
-  const orbit=banner.slice(banner.lastIndexOf('  <g>'),banner.lastIndexOf('</svg>')).replace('<g>','<g transform="translate(-467 259) scale(.7)">');
+  const orbit=banner.slice(banner.indexOf('<g id="orbit"'),banner.lastIndexOf('</svg>'))
+   .replace(/transform="[^"]+"/,'transform="translate(-158 -2) scale(.52)"')
+   .replace(/\n[ \t]*<rect[^>]*\/>\s*<text[^>]*class="orbit-label"[^>]*>[^<]*<\/text>/g,'');
   const defs=banner.match(/<defs>[\s\S]*?<\/defs>/)[0];
-  const terminal=`${rect(20,20,400,230,18,c.panel,c.line)}${rect(21,21,398,40,17,c.tint)}<circle cx="40" cy="41" r="5" fill="#fb7185"/><circle cx="58" cy="41" r="5" fill="#fbbf24"/><circle cx="76" cy="41" r="5" fill="#34d399"/>${text('GREYHY://QUALITY-LAB',107,46,11,c.accent,700)}${text('$ whoami',40,100,15,c.accent,600)}${text('Hank Huang',40,145,34,c.ink,700)}${text('Quality · Test Infra · AI / Agent',40,181,16,c.text,500)}${text('→ building reliable systems',40,220,14,c.text,500)}`;
-  banner=`<svg xmlns="http://www.w3.org/2000/svg" width="440" height="480" viewBox="0 0 440 480" role="img"><title>Hank Huang · Quality / Test Infra / AI Agent</title>${defs}<style>.orbit-label{font:700 13px ${font};fill:${c.secondary};letter-spacing:.5px}.core{font:800 28px ${font};fill:white;text-anchor:middle}</style>${rect(0,0,440,480,22,c.bg)}${terminal}${orbit}</svg>`;
+  const terminal=`${rect(16,16,268,160,16,c.panel,c.line)}${rect(17,17,266,30,15,c.tint)}<circle cx="34" cy="32" r="4" fill="#fb7185"/><circle cx="48" cy="32" r="4" fill="#fbbf24"/><circle cx="62" cy="32" r="4" fill="#34d399"/>${text('GREYHY://QUALITY-LAB',79,36,11,c.accent,700)}${text('$ whoami',34,76,14,c.accent,600)}${text('Hank Huang',34,111,32,c.ink,700)}${text('Quality · Test Infra · AI / Agent',34,132,14,c.text,500)}${text('→ building reliable systems',34,151,13,c.text,500)}`;
+  banner=`<svg xmlns="http://www.w3.org/2000/svg" width="440" height="192" viewBox="0 0 440 192" role="img"><title>Hank Huang · Quality / Test Infra / AI Agent</title>${defs}<style>.core{font:800 30px ${font};fill:white;text-anchor:middle}</style>${rect(0,0,440,192,22,'url(#surface)')}${rect(0,0,440,192,22,'url(#grid)')}<circle cx="352" cy="92" r="76" fill="url(#glow)"/>${terminal}${orbit}</svg>`;
  }
  return write(`profile-header-${mobile?'mobile-':''}${theme}`,banner);
 }
+const featuredProject={
+ title:'AgentOps',
+ href:'https://agentops.hankhuang.top',
+ docs:'https://docs.hankhuang.top/Tech/multimodal-agent-eval/overview'
+};
 const projects=[
- {id:'agentops',title:'AgentOps',label:'AI APPLICATIONS / EVALUATION',lines:['AI 应用与 Agent 评测工作流','覆盖应用构建、评测与质量分析'],tags:['Agent','Evaluation','Quality'],href:'https://agentops.hankhuang.top',cta:'Explore platform',desc:'AI 应用与评测平台',docs:'https://docs.hankhuang.top/Tech/multimodal-agent-eval/overview'},
- {id:'repo-fetcher',title:'Repository Fetcher',label:'TEST TOOLING / UTILITIES',lines:['面向大规模异步微服务的仓库拉取','并发执行、失败重试与可观测性'],tags:['Microservices','Concurrency','Observability'],href:"https://docs.hankhuang.top/Tech/multi-agent-code-review/%E6%A0%B8%E5%BF%83%E5%AE%9E%E7%8E%B0%EF%BC%9A%E5%BE%AE%E6%9C%8D%E5%8A%A1%E4%BB%93%E5%BA%93%E5%B9%B6%E5%8F%91%E6%8B%89%E5%8F%96%E3%80%81%E9%87%8D%E8%AF%95%E4%B8%8E%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7",cta:'Read engineering notes',desc:'微服务仓库并发拉取工具'},
- {id:'agent-review',title:'Multi-Agent Review',label:'AGENT HARNESS / CODE REVIEW',lines:['面向异步微服务的代码审查','以多智能体协作支持工程分析'],tags:['Multi-Agent','Harness','Review'],href:'https://docs.hankhuang.top/Tech/multi-agent-code-review/overview',cta:'Read engineering notes',desc:'异步微服务的多智能体代码审查'},
- {id:'automation',title:'Hy AutoTest',label:'CROSS-PLATFORM / AUTOMATION',lines:['跨平台端到端自动化测试框架','从测试执行到持续集成的工程实践'],tags:['E2E','Automation','CI/CD'],href:'https://github.com/GreyHy/Hy-AutoTest-Framework',cta:'View repository',desc:'跨平台端到端自动化测试框架'},
- {id:'tcm',title:'TCM Platform',label:'TEST MANAGEMENT / COLLABORATION',lines:['用例组织、协作与测试执行','连接测试流程与质量分析'],tags:['Test cases','Execution','Analytics'],href:'https://hy-tcm.hankhuang.top/',cta:'Explore platform',desc:'测试用例管理与执行平台'},
- {id:'ai-cases',title:'AI Case Generator',label:'MCP / PLUGINS / SKILLS',lines:['通过 MCP、Plugins 与 Skills','将 AI 用例生成接入测试工作流'],tags:['MCP','Plugins','Skills'],href:'https://docs.hankhuang.top/Tech/tcm-case-management-ai-generation/ai-generation',cta:'Read engineering notes',desc:'MCP / Plugins / Skills 用例生成'},
- {id:'api-ui',title:'API & UI Automation',label:'TEST PLATFORMS / ENGINEERING',lines:['面向 API 与 UI 的自动化平台','将接口和界面测试纳入平台能力'],tags:['API','UI','Platform'],href:'https://docs.hankhuang.top/Tech/api-ui-automation/overview',cta:'Read engineering notes',desc:'API 与 UI 自动化平台'}
+ {id:'repo-fetcher',title:'Repository Fetcher',lines:['面向大规模异步微服务的仓库拉取','并发执行、失败重试与可观测性'],href:"https://docs.hankhuang.top/Tech/multi-agent-code-review/%E6%A0%B8%E5%BF%83%E5%AE%9E%E7%8E%B0%EF%BC%9A%E5%BE%AE%E6%9C%8D%E5%8A%A1%E4%BB%93%E5%BA%93%E5%B9%B6%E5%8F%91%E6%8B%89%E5%8F%96%E3%80%81%E9%87%8D%E8%AF%95%E4%B8%8E%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7",cta:'文档',desc:'微服务仓库并发拉取工具'},
+ {id:'agent-review',title:'Multi-Agent Review',lines:['面向异步微服务的代码审查','以多智能体协作支持工程分析'],href:'https://docs.hankhuang.top/Tech/multi-agent-code-review/overview',cta:'文档',desc:'异步微服务的多智能体代码审查'},
+ {id:'automation',title:'Hy AutoTest',lines:['跨平台端到端自动化测试框架','从测试执行到持续集成的工程实践'],href:'https://github.com/GreyHy/Hy-AutoTest-Framework',cta:'仓库',desc:'跨平台端到端自动化测试框架'},
+ {id:'tcm',title:'TCM Platform',lines:['用例组织、协作与测试执行','连接测试流程与质量分析'],href:'https://hy-tcm.hankhuang.top/',cta:'平台',desc:'测试用例管理与执行平台'},
+ {id:'ai-cases',title:'AI Case Generator',lines:['通过 MCP、Plugins 与 Skills','将 AI 用例生成接入测试工作流'],href:'https://docs.hankhuang.top/Tech/tcm-case-management-ai-generation/ai-generation',cta:'文档',desc:'MCP / Plugins / Skills 用例生成'},
+ {id:'api-ui',title:'API & UI Automation',lines:['面向 API 与 UI 的自动化平台','将接口和界面测试纳入平台能力'],href:'https://docs.hankhuang.top/Tech/api-ui-automation/overview',cta:'文档',desc:'API 与 UI 自动化平台'}
 ];
 const projectGroups=[
- {id:'test-infra',title:'Projects I can build in Test Infrastructure & Quality Engineering',heading:['Test Infrastructure','& Quality Engineering'],summary:'框架 · 平台 · 工程工具',ids:['repo-fetcher','automation','tcm','api-ui']},
- {id:'ai-agents',title:'Projects I can build in AI & Multi-Agent System',heading:['AI & Multi-Agent System'],summary:'用例生成 · 代码审查',ids:['ai-cases','agent-review']}
+ {title:'AI & Multi-Agent · 智能体',ids:['ai-cases','agent-review']},
+ {title:'Test Infra · 测试基础设施',ids:['repo-fetcher','automation','tcm','api-ui']}
 ];
 const projectById=new Map(projects.map(project=>[project.id,project]));
-const featuredProject=projectById.get('agentops');
-const orderedProjects=[featuredProject,...projectGroups.flatMap(group=>group.ids.map(id=>projectById.get(id)))];
 function practiceCard(p,theme,mobile){const c=themes[theme],w=400,h=220;const body=`${rect(22,24,4,24,2,c.accent)}${text(p.label,36,40,mobile?11:10,c.accent,600)}${text(p.title,22,81,25,c.ink,700)}${p.lines.map((s,i)=>text(s,22,113+i*23,mobile?16:14,c.text)).join('')}${p.tags.map((s,i)=>{const x=22+p.tags.slice(0,i).reduce((n,t)=>n+t.length*6.3+23,0);return rect(x,152,s.length*6.3+17,24,7,c.tint)+text(s,x+8,168,11,c.accent,600);}).join('')}${text(p.cta,22,201,11,c.muted,500)}${text('↗',360,202,20,c.accent)}`;return write(`project-${p.id}-${mobile?'mobile-':''}${theme}`,svg(w,h,c,`${p.title} · ${p.desc}`,body,'',12));}
 const projectSymbols={
  'repo-fetcher':'<path d="M4 4h11v6H4zM4 20h11v6H4zM24 12h11v6H24zM15 7h5v16h-5m5-8h4"/>',
@@ -65,46 +69,21 @@ const projectSymbols={
  tcm:'<rect x="6" y="5" width="24" height="28" rx="3"/><path d="M13 5V2h10v6H13m-2 7 2 2 4-4m3 3h5m-14 8 2 2 4-4m3 3h5"/>',
  'api-ui':'<rect x="2" y="4" width="32" height="27" rx="4"/><path d="M2 12h32m-21 5-5 4 5 4m10-8 5 4-5 4m-3-10-4 13"/>',
  'ai-cases':'<rect x="3" y="5" width="22" height="28" rx="3"/><path d="M9 13h10M9 20h7m14-17 2 5 5 2-5 2-2 5-2-5-5-2 5-2Zm-6 19 2 4 4 2-4 2-2 4-2-4-4-2 4-2Z"/>',
- 'agent-review':'<circle cx="18" cy="7" r="5"/><circle cx="7" cy="27" r="5"/><circle cx="30" cy="27" r="5"/><path d="m15 12-5 10m12-10 5 10m-15 5h13m-10-9 3 3 6-6"/>',
- agentops:'<rect x="3" y="4" width="30" height="29" rx="4"/><path d="M3 12h30M10 19v7m8-10v10m8-5v5M9 8h1m4 0h1"/>'
+ 'agent-review':'<circle cx="18" cy="7" r="5"/><circle cx="7" cy="27" r="5"/><circle cx="30" cy="27" r="5"/><path d="m15 12-5 10m12-10 5 10m-15 5h13m-10-9 3 3 6-6"/>'
 };
 function card(p,theme,mobile){
  if(!projectById.has(p.id))return practiceCard(p,theme,mobile);
- const c=themes[theme],w=mobile?440:880,h=mobile?188:140;
- const group=projectGroups.find(group=>group.ids.includes(p.id));
- const index=(group?.ids.indexOf(p.id)??0)+1;
- const iconX=mobile?20:24,iconY=mobile?21:32,iconSize=mobile?42:64;
- const titleX=mobile?76:112;
- const category=p.label.split(' / ')[0];
- const action=p.cta==='Explore platform'?'Explore platform':p.cta==='View repository'?'View repository':'Read notes';
- const tags=p.tags.join('  /  ');
+ const c=themes[theme],w=mobile?440:880,h=mobile?104:88;
+ const iconX=mobile?18:20,iconY=mobile?29:18,iconSize=mobile?44:52;
+ const titleX=mobile?76:92;
  const icon=`${rect(iconX,iconY,iconSize,iconSize,mobile?12:17,c.tint)}<g transform="translate(${iconX+(iconSize-36)/2} ${iconY+(iconSize-36)/2})" fill="none" stroke="${c.accent}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${projectSymbols[p.id]}</g>`;
- const body=`${rect(.5,.5,w-1,h-13,16,c.panel,c.line)}${icon}${text(String(index).padStart(2,'0')+'  /  '+category,titleX,mobile?30:27,10,c.muted,600)}${text(p.title,titleX,mobile?56:55,mobile?21:23,c.ink,700)}${mobile?p.lines.map((line,i)=>text(line,20,94+i*23,15,c.text)).join(''):text(p.lines.join(' · '),titleX,80,14,c.text)}${text(tags,mobile?20:titleX,mobile?154:108,11,c.muted,500)}<text x="${w-22}" y="${mobile?154:108}" text-anchor="end" font-family="${font}" font-size="11" font-weight="600" fill="${c.accent}">${action} ↗</text>`;
+ const description=mobile
+  ? p.lines.map((line,i)=>text(line,titleX,58+i*22,16,c.text)).join('')
+  : text(p.lines.join(' · '),titleX,62,15,c.text);
+ const body=`${rect(.5,.5,w-1,h-1,14,c.panel,c.line)}${icon}${text(p.title,titleX,mobile?35:37,22,c.ink,700)}${description}<text x="${w-20}" y="${mobile?80:49}" text-anchor="end" font-family="${font}" font-size="16" font-weight="600" fill="${c.accent}">${p.cta} ↗</text>`;
  return write(`project-${p.id}-${mobile?'mobile-':''}${theme}`,`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img"><title>${esc(p.title+' · '+p.desc)}</title>${body}</svg>\n`);
 }
-function projectHeading(group,theme,mobile){
- const c=themes[theme],w=mobile?440:880,h=mobile?116:100;
- const body=`${text('PROJECTS I CAN BUILD IN',0,20,11,c.accent,650)}<text x="${w}" y="20" text-anchor="end" font-family="${font}" font-size="11" fill="${c.muted}">${String(group.ids.length).padStart(2,'0')} PROJECTS</text>${(mobile?group.heading:[group.heading.join(' ')]).map((line,i)=>text(line,0,50+i*27,mobile?24:27,c.ink,700)).join('')}${text(group.summary,0,mobile?102:77,12,c.muted)}`;
- return write(`project-group-${group.id}-${mobile?'mobile-':''}${theme}`,`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img"><title>${esc(group.title)}</title>${body}</svg>\n`);
-}
 const practices=[{id:'quality',title:'Quality & Reliability',label:'BUSINESS / SYSTEMS',lines:['分布式与国际化系统的质量保障','围绕幂等、补偿和对账识别资损风险'],tags:['Risk','Reliability','Systems'],cta:'Explore Business',href:'https://hankhuang.top/#business',desc:'业务链路与资损防控'}, {id:'teams',title:'Teams & Growth',label:'MANAGEMENT / ENABLEMENT',lines:['质量体系、流程治理与人才培养','用能力雷达和实践规范支持团队成长'],tags:['Quality','Teams','Growth'],cta:'Explore Management',href:'https://hankhuang.top/#management',desc:'质量体系与团队建设'}];
-const statusItems=[
- {id:'location',width:108,title:'深圳',detail:'',icon:'location'},
- {id:'shopee',width:190,title:'Shopee',detail:'测试开发工程师',brand:'shopee'},
- {id:'transwarp',width:210,title:'星环科技',detail:'自动化测试工程师',logo:'transwarp.svg'},
- {id:'education',width:310,title:'湘潭大学 · 软件工程',detail:'优秀毕业生 · 专业前20%',logo:'xiangtan-university.svg'}
-];
-const statusIcons={
- location:'<path d="M12 22s8-7 8-13a8 8 0 0 0-16 0c0 6 8 13 8 13Z"/><circle cx="12" cy="9" r="2.5"/>',
- work:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12h18m-6 0v3H9v-3"/>',
- education:'<path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v7c4 3 8 3 12 0v-7m4-2v8"/>'
-};
-function status(item,theme){
- const c=themes[theme],accent=item.id==='location'?c.accent:c.secondary;
- const logo=item.logo?`<circle cx="30" cy="30" r="20" fill="#fff"/><image href="data:image/${item.logo.endsWith('.svg')?'svg+xml':'png'};base64,${fs.readFileSync(path.join(assets,'logos',item.logo)).toString('base64')}" x="${item.id==='education'?9:12}" y="${item.id==='education'?9:12}" width="${item.id==='education'?42:36}" height="${item.id==='education'?42:36}"/>`:item.brand?brandIcon(item.brand,14,14,32,'#EE4D2D'):'';
- const body=`${rect(.5,.5,item.width-1,59,13,c.bg,c.line)}${logo}<g transform="translate(15 18)" fill="none" stroke="${accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${statusIcons[item.icon]||''}</g>${text(item.title,logo?62:54,item.detail?25:36,item.detail?16:17,c.ink,650)}${item.detail?text(item.detail,logo?62:54,46,15,c.text,500):''}`;
- write(`profile-status-${item.id}-${theme}`,`<svg xmlns="http://www.w3.org/2000/svg" width="${item.width}" height="66" viewBox="0 0 ${item.width} 66" role="img"><title>${esc(item.title+(item.detail?' · '+item.detail:''))}</title>${body}</svg>\n`);
-}
 // Brand SVGs are vendored; generation and GitHub rendering need no external requests.
 const brands={
  Selenium:['selenium','#43B02A'],Pytest:['pytest','#009FE3'],Jenkins:['jenkins','#D24939'],
@@ -139,16 +118,9 @@ const groups=[
  ['Observability · 可观测',['Prometheus','Grafana','OpenTelemetry','eBPF','Elasticsearch','ClickHouse']]
 ];
 for(const theme of ['light','dark']){
- for(const item of statusItems)status(item,theme);
- for(const mobile of [false,true]){header(theme,mobile);for(const group of projectGroups)projectHeading(group,theme,mobile);for(const p of [...projects,...practices])card(p,theme,mobile);}
+ for(const mobile of [false,true]){header(theme,mobile);for(const p of [...projects,...practices])card(p,theme,mobile);}
  const c=themes[theme];
  for(const label of groups.flatMap(g=>g[1])){const w=toolWidth(label);write(`tool-${toolId(label)}-${theme}`,`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="44" viewBox="0 0 ${w} 44" role="img"><title>${esc(label)}</title>${rect(.5,.5,w-1,37,10,c.bg,c.line)}${toolIcon(label,c)}${text(label,40,24,12,c.text,500)}</svg>\n`);}
-}
-// One responsive SVG keeps Shenzhen and Shopee on the same row at narrow widths.
-for(const theme of ['light','dark']){
- const location=fs.readFileSync(path.join(root,files['profile-status-location-'+theme]),'utf8');
- const shopee=fs.readFileSync(path.join(root,files['profile-status-shopee-'+theme]),'utf8').replace('<svg ','<svg x="114" ');
- write('profile-status-location-shopee-'+theme,`<svg xmlns="http://www.w3.org/2000/svg" width="304" height="66" viewBox="0 0 304 66" role="img"><title>深圳 · Shopee · 测试开发工程师</title>${location}${shopee}</svg>`);
 }
 for(const theme of ['light','dark'])for(const mobile of [false,true]){
  const base=`profile-header-${mobile?'mobile-':''}${theme}`;
@@ -158,75 +130,60 @@ for(const theme of ['light','dark'])for(const mobile of [false,true]){
  console.log(`Animated ${base}: ${(gif.length/1024).toFixed(0)} KiB`);
 }
 function bannerPicture(){
- const variants=[['(max-width: 1100px) and (prefers-color-scheme: dark)','mobile-dark'],['(max-width: 1100px)','mobile-light'],['(prefers-color-scheme: dark)','dark']];
+ const variants=[['(max-width: 767px) and (prefers-color-scheme: dark)','mobile-dark'],['(max-width: 767px)','mobile-light'],['(prefers-color-scheme: dark)','dark']];
  const reduced=[...variants,['','light']].map(([media,key])=>`  <source media="(prefers-reduced-motion: reduce)${media?' and '+media:''}" srcset="${files['profile-header-'+key]}" />`);
  const animated=variants.map(([media,key])=>`  <source media="${media}" srcset="${files['profile-header-'+key+'-animated']}" />`);
  return `<picture>\n${[...reduced,...animated].join('\n')}\n  <img width="100%" src="${files['profile-header-light-animated']}" alt="Hank Huang / GreyHy · 质量工程、自动化与 AI Agent · terminal 动态介绍" />\n</picture>`;
 }
-function picture(base,alt,width='100%',mobile=true){const breakpoint=base.startsWith('project-')&&!/^project-(quality|teams)$/.test(base)?600:1100;return `<picture>\n${mobile?`  <source media="(max-width: ${breakpoint}px) and (prefers-color-scheme: dark)" srcset="${files[base+'-mobile-dark']}" />\n  <source media="(max-width: ${breakpoint}px)" srcset="${files[base+'-mobile-light']}" />\n`:''}  <source media="(prefers-color-scheme: dark)" srcset="${files[base+'-dark']}" />\n  <img width="${width}" src="${files[base+'-light']}" alt="${esc(alt)}" />\n</picture>`;}
+function picture(base,alt,width='100%',mobile=true){const breakpoint=base.startsWith('project-')&&!/^project-(quality|teams)$/.test(base)?767:1100;return `<picture>\n${mobile?`  <source media="(max-width: ${breakpoint}px) and (prefers-color-scheme: dark)" srcset="${files[base+'-mobile-dark']}" />\n  <source media="(max-width: ${breakpoint}px)" srcset="${files[base+'-mobile-light']}" />\n`:''}  <source media="(prefers-color-scheme: dark)" srcset="${files[base+'-dark']}" />\n  <img width="${width}" src="${files[base+'-light']}" alt="${esc(alt)}" />\n</picture>`;}
 function linkedCard(p){return `<a href="${p.href}">${picture('project-'+p.id,p.title+' · '+p.desc,projectById.has(p.id)?'100%':'400')}</a>`;}
 const readme=`<!-- Generated by node scripts/generate-profile.mjs. Edit content in that script, then regenerate. -->
-你好，我是 **Hank Huang / GreyHy**，在深圳担任 **Shopee 测试开发工程师**，曾任星环科技自动化测试工程师。我毕业于**湘潭大学软件工程专业**，获评优秀毕业生。
-
-我关注测试基础设施、质量工程与 AI Agent 评测。
-
-### ${featuredProject.title} · Agent 评测与回归平台
-
-AgentOps 将包含多轮会话和工具调用的运行 Trace 转成评测集样本，通过评估器打分，并把低分与失败样本纳入 Bad Case 回归集。修改 Prompt、模型或工作流后，可在同一评测集上运行基线与候选版本的回归实验，结合评分与 Trace 定位质量变化。
-
-[项目演示](${featuredProject.href}) · [架构文档](${featuredProject.docs})
-
 ${bannerPicture()}
 
 <p align="center">
-  <a href="https://hankhuang.top"><b>Blog ↗</b></a> &nbsp; · &nbsp;
-  <a href="https://docs.hankhuang.top"><b>Engineering Notes ↗</b></a> &nbsp; · &nbsp;
-  <a href="https://hankhuang.top/analytics/overview/"><b>Observability ↗</b></a> &nbsp; · &nbsp;
-  <a href="https://hankhuang.top/?ask=1"><b>Personal Agent ↗</b></a>
+  <a href="https://hankhuang.top">Blog</a> ·
+  <a href="https://docs.hankhuang.top">Docs</a> ·
+  <a href="https://hankhuang.top/analytics/overview/">Observability</a> ·
+  <a href="https://hankhuang.top/?ask=1">Agent</a>
 </p>
 
-<p>
-${picture('profile-status-location-shopee','深圳 · Shopee · 测试开发工程师','304',false)}
-${statusItems.slice(2).map(item=>picture('profile-status-'+item.id,item.title+' · '+item.detail,String(item.width),false)).join('\n')}
-</p>
+**Hank Huang / GreyHy** · 深圳<br />
+Shopee 测试开发工程师，曾任星环科技自动化测试工程师。<br />
+湘潭大学软件工程专业，获评优秀毕业生。
 
-### 01 / Projects · 项目实践
+## Projects · 项目实践
 
-<p>
-${linkedCard(featuredProject)}
-</p>
+### ${featuredProject.title} · 评测与回归
 
-**开源贡献** · 已向 vLLM Ascend 提交 Nightly 测试改进，在投机解码报告中保留精度和各位置的接受率，并补充 CPU 回归覆盖。[vLLM Ascend #26150（待合入）](https://github.com/vllm-project/vllm-ascend/pull/26150)
+从多轮会话和工具调用的 Trace 提取样本，经评估器打分，把 Bad Case 纳入回归集，对比基线与候选版本。
 
-${projectGroups.map(group=>`${picture('project-group-'+group.id,group.title,'100%')}\n\n${group.ids.map(id=>`<p>\n${linkedCard(projectById.get(id))}\n</p>`).join('\n')}`).join('\n\n')}
+[**项目演示 ↗**](${featuredProject.href}) · [**架构文档 ↗**](${featuredProject.docs})
 
+${projectGroups.map(group=>`### ${group.title}\n\n${group.ids.map(id=>`<p>\n${linkedCard(projectById.get(id))}\n</p>`).join('\n')}`).join('\n\n')}
 
-<details>
-  <summary><b>展开项目文字版与入口</b></summary>
+### Open Source · 开源贡献
 
-| 项目 | 方向 | 入口 |
-| :--- | :--- | :--- |
-${orderedProjects.map(p=>`| **${p.title}** | ${p.desc} | [${p.cta}](${p.href})${p.docs?` · [架构文档](${p.docs})`:''} |`).join('\n')}
+向 vLLM Ascend 提交了投机解码 Nightly 报告改进与 CPU 回归测试。[vLLM Ascend #26150（待合入）](https://github.com/vllm-project/vllm-ascend/pull/26150)
 
-
-</details>
-
-### 02 / Practice · 业务与团队
+## Practice · 业务与团队
 
 <p>
 ${practices.map(linkedCard).join('\n')}
 </p>
 
-从业务链路的风险识别、幂等与补偿校验，到质量规范和团队能力建设；AI / Agent 评测侧关注回归集、BadCase，以及规则评分、LLM Judge 与人工校准。
+从业务链路的风险识别、幂等与补偿校验，到质量规范和团队能力建设。
 
-### 03 / Toolkit · 常用工具与技术方向
+<details>
+  <summary><b>Toolkit · 常用工具与技术方向</b></summary>
 
 ${groups.map(([title,tools])=>`**${title}**\n\n<p>\n${tools.map(label=>picture('tool-'+toolId(label),label,String(toolWidth(label)),false)).join('\n')}\n</p>`).join('\n\n')}
 
-### 04 / Notes · 写作与思考
+</details>
 
-- [工程文档](https://docs.hankhuang.top)：记录测试平台、自动化与 AI / Agent 项目中的实现方法。
-- [Thinking And Talk](https://hankhuang.top/#thinking)：关于工程实践、职业选择与 AI Agent 时代的成长。
+## Notes · 写作与思考
+
+- 测试平台、自动化与 AI / Agent 项目的实现方法。[工程文档](https://docs.hankhuang.top)
+- 关于工程实践、职业选择与 AI Agent 的思考。[Thinking And Talk](https://hankhuang.top/#thinking)
 
 <details>
   <summary><b>GitHub 活动与语言统计</b></summary>
@@ -237,7 +194,7 @@ ${groups.map(([title,tools])=>`**${title}**\n\n<p>\n${tools.map(label=>picture('
 ---
 
 <p align="center">
-  <sub>欢迎交流工程实践与项目合作：<a href="mailto:hank.huang.it@gmail.com">hank.huang.it@gmail.com</a></sub>
+  <sub>欢迎交流工程实践与项目合作 · <a href="mailto:hank.huang.it@gmail.com">hank.huang.it@gmail.com</a></sub>
 </p>
 `;
 fs.writeFileSync(path.join(root,'README.md'),readme);
